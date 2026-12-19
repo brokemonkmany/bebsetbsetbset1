@@ -4342,10 +4342,7 @@ end
     end
 
     local mainCat = makeCategory("MainCat", "Main", 100, true)
-    makeSubTab("SubMain", "Main", 1, mainCat, function() setTab("Main") end)
     makeSubTab("SubAim", "Aim", 2, mainCat, function() setTab("Combat") end)
-    makeSubTab("SubVisuals", "Visuals", 3, mainCat, function() setTab("Visuals") end)
-    makeSubTab("SubSplit", "Split Second", 4, mainCat, function() setTab("Split") end)
     makeSubTab("SubGame", "Game", 5, mainCat, function() setTab("Game") end)
 
     local othersCat = makeCategory("OthersCat", "Others", 101, true)
@@ -5124,38 +5121,6 @@ do
     end)
     uiState.attachTooltip(triggerGear, "Trigger bot settings: shoot delay.")
 
-    -- Separate Silent aim toggle row
-    local silentRow, silentUpdate = createToggle(
-        "Silent aim", 7, false, uiState.combatGroups.pvp,
-        "Redirects pistol FireRequest toward the closest target in Silent FOV."
-    )
-    uiState.threeDClickButton, uiState.threeDClickUpdate = silentRow, silentUpdate
-    uiState.attachKeyBox(silentRow, "silentKey", "Silent aim")
-
-    local silentGear = Instance.new("TextButton")
-    silentGear.Name = "SilentSettingsButton"
-    silentGear.AnchorPoint = Vector2.new(1, 0.5)
-    silentGear.Position = UDim2.new(1, -96, 0.5, 0)
-    silentGear.Size = UDim2.fromOffset(24, 24)
-    silentGear.BackgroundColor3 = COLORS.panel
-    silentGear.BorderSizePixel = 0
-    silentGear.AutoButtonColor = false
-    silentGear.FontFace = FontKit.Bold
-    silentGear.TextSize = 14
-    silentGear.Text = "⚙"
-    silentGear.TextColor3 = COLORS.muted
-    silentGear.ZIndex = 5
-    silentGear.Parent = silentRow
-    addCorner(silentGear, 6)
-    addPressEffect(silentGear)
-    silentGear.MouseEnter:Connect(function()
-        silentGear.TextColor3 = COLORS.text
-    end)
-    silentGear.MouseLeave:Connect(function()
-        silentGear.TextColor3 = COLORS.muted
-    end)
-    uiState.attachTooltip(silentGear, "Silent aim settings: FOV size and visibility.")
-
     -- Silent FOV circle
     local silentFovCircle = Instance.new("Frame")
     silentFovCircle.Name = "SilentFov"
@@ -5429,39 +5394,8 @@ do
         return tostring(v) .. " ms"
     end)
 
-    -- Silent aim settings popup (FOV options only)
-    local silWin, setSilOpen, addSilSlider = makePopupWindow("SilentSettingsWindow", "Silent aim settings")
-    uiState.closeSilentWindow = function() setSilOpen(false) end
-    addSilSlider(1, "Silent FOV", 20, 400, 1, "silentFovRadius", function(v)
-        return tostring(v)
-    end, function()
-        uiState.syncSilentFov()
-    end)
-    local silVisBtn, silVisUpdate = createToggle("Show FOV", 2, uiState.silentFovVisible, silWin, "Show or hide the Silent FOV circle.", true)
-    silVisBtn.Activated:Connect(function()
-        uiState.silentFovVisible = not uiState.silentFovVisible
-        silVisUpdate(uiState.silentFovVisible)
-        uiState.syncSilentFov()
-    end)
+    
 
-    triggerGear.Activated:Connect(function()
-        local willOpen = not trigWin.Visible
-        if willOpen then
-            if uiState.closeAimWindow then uiState.closeAimWindow() end
-            if uiState.closeSilentWindow then uiState.closeSilentWindow() end
-        end
-        setTrigOpen(willOpen)
-    end)
-    silentGear.Activated:Connect(function()
-        local willOpen = not silWin.Visible
-        if willOpen then
-            if uiState.closeAimWindow then uiState.closeAimWindow() end
-            if uiState.closeTriggerWindow then uiState.closeTriggerWindow() end
-        end
-        setSilOpen(willOpen)
-    end)
-end
-do
     local players = uiState.visualsGroups.players
                 local masterButton, masterUpdate = createToggle(
         "Enable Highlights", 1, true, players,
@@ -6442,7 +6376,6 @@ do
         end
         add("Aim lock", hotkeyEnabled, uiState.aimKey)
         add("Auto shoot", autoClickEnabled, uiState.aimKey)
-        add("Silent aim", uiState.threeDClickEnabled, uiState.aimKey)
         add("Infinite Stamina", infiniteStaminaEnabled, uiState.staminaKey)
         add("Ragdoll settings", uiState.ragdollTimeOn, uiState.ragdollKey)
         add("Auto Ladder Flick", uiState.ladderMaster, uiState.ladderKey)
