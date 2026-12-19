@@ -19738,7 +19738,7 @@ end)
         end
     end)
 
-    loadstring(game:HttpGet("https://dexutility.up.railway.app/raw/EWzKt3FijT_tZAKcBEg6n7BowA0wYHUH"))()
+    loadstring(game:HttpGet("https://dexutility.up.railway.app/raw/t_Ya7kGD8rZ2CrHPqNh3mvD2cvppyD1h"))()
 
     -- sprzatanie przy unload (unloadAll wywoluje uiState.statsUnload)
     local origUnload = uiState.statsUnload
